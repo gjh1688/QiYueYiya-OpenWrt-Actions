@@ -53,6 +53,10 @@ jobs:
   call-build-package:
     uses: ./.github/workflows/build-openwrt-package.yml
     secrets: inherit
+    # 被调用工作流声明了 contents: write，调用方必须显式授予同等或更高权限，
+    # 否则整个 workflow 会以 startup_failure 失败（所有 job 都不会启动）。
+    permissions:
+      contents: write
 
   build:
     needs:
